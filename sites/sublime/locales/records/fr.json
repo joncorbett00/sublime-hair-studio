@@ -55,7 +55,20 @@
   "ecc6252a": "Junior",
   "2d33967b": "Une couleur miel chaleureuse et naturelle pour quelqu'un qui voulait peu d'entretien",
   "9601c1ba": "Une couleur miel chaleureuse et naturelle pour quelqu'un qui voulait peu d'entretien.",
-  "3a9dfa58": "Coloration",
+  "3a9dfa58": {
+    "default": "Coloration",
+    "overrides": {
+      "gallery/shot-03": "Couleur créative",
+      "gallery/shot-09": "Blond",
+      "gallery/shot-12": "Couleur",
+      "gallery/shot-16": "Couleur créative",
+      "gallery/shot-20": "Couleur",
+      "gallery/shot-22": "Couleur créative",
+      "gallery/shot-32": "Couleur créative",
+      "gallery/shot-33": "Couleur créative",
+      "gallery/shot-35": "Couleur"
+    }
+  },
   "8f803f28": "Dégradé à la tondeuse fondu dans un détail aux ciseaux",
   "4df8a150": "Dégradé à la tondeuse fondu dans un détail aux ciseaux. Toujours net à la cinquième semaine.",
   "6ce86851": "Un arc-en-ciel éclatant complet, fait en un très long samedi",
@@ -227,5 +240,6 @@
   "6e517828": "Points forts",
   "cd9fb1e1": "Bob",
   "e4f40166": "Blond",
-  "fe822bf5": "Coupe de cheveux"
+  "fe822bf5": "Coupe de cheveux",
+  "90016197": "Boucles et chignon partiel"
 }
