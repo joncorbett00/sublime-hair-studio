@@ -11,10 +11,15 @@ export default {
     paragraphs: 'Body copy [0-4]',
     items: 'Optional list — `###` heading plus a line, with an optional icon',
     links: 'Buttons [0-2]',
-    images: 'One photo — its alt text is the caption',
+    images: 'One photo — its alt text is the caption; up to three for the collage [1-3]',
   },
 
   params: {
+    photos: {
+      type: 'select', label: 'Photos', default: 'single',
+      options: [{ value: 'single', label: 'One photo' }, { value: 'collage', label: 'Collage — a main photo with two smaller ones beside it' }],
+      description: 'The collage uses the section’s first three photos, the first as the main one. With only one photo it shows that one.',
+    },
     flipped: { type: 'boolean', label: 'Photo on the left', default: false },
     frame: frameParam('rounded'),
     listColumns: {

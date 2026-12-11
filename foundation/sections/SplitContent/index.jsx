@@ -18,8 +18,11 @@ const iconName = (item) => (item.icons?.[0] ? `${item.icons[0].library}-${item.i
 export default function SplitContent({ content, params, block }) {
   const { pretitle, title, paragraphs, images, items } = content
   const links = buttonLinks(content)
-  const { flipped = false, frame = 'rounded', listColumns = 2, captionLabel = 'Fig.', monochrome = false, tone = '' } = params
+  const { flipped = false, frame = 'rounded', listColumns = 2, captionLabel = 'Fig.', monochrome = false, photos = 'single', tone = '' } = params
   const image = images[0]
+  /* `photos: collage` sets the first three photos as a main one with two
+     smaller ones beside it; with only one photo it shows that one. */
+  const extras = photos === 'collage' ? images.slice(1, 3) : []
   const shape = frameClass(frame)
 
   return (
@@ -63,14 +66,25 @@ export default function SplitContent({ content, params, block }) {
 
           {image && (
             <figure className={cn('relative mx-auto w-full max-w-md lg:max-w-[30rem]', flipped ? 'lg:mr-auto lg:ml-4' : 'lg:ml-auto lg:mr-4')}>
-              <div className={cn('mat', shape)}>
-                <span aria-hidden="true" className="halo" />
-                <img
-                  src={image.url || image.src}
-                  alt={image.alt || ''}
-                  className={cn('aspect-[4/5] w-full object-cover', monochrome && 'grayscale')}
-                  loading="lazy"
-                />
+              <div className={cn(extras.length > 0 && 'grid grid-cols-[2fr_1fr] items-end gap-3')}>
+                <div className={cn('mat', shape)}>
+                  <span aria-hidden="true" className="halo" />
+                  <img
+                    src={image.url || image.src}
+                    alt={image.alt || ''}
+                    className={cn('aspect-[4/5] w-full object-cover', monochrome && 'grayscale')}
+                    loading="lazy"
+                  />
+                </div>
+                {extras.length > 0 && (
+                  <div className="grid gap-3">
+                    {extras.map((x, i) => (
+                      <div key={i} className="mat p-1.5">
+                        <img src={x.url || x.src} alt={x.alt || ''} loading="lazy" className={cn('aspect-square w-full object-cover', monochrome && 'grayscale')} />
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
               {image.alt && (
                 <figcaption className={cn('figcap mt-8', flipped ? 'text-right' : 'text-left')}>

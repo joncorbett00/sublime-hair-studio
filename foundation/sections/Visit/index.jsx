@@ -8,6 +8,9 @@ import { initialOf, wordmarkParts } from '#utils/wordmark.js'
 import { entries } from '#utils/entries.js'
 import { intlLocale, isClosed } from '#utils/locale.js'
 
+/** Which part of a photo stays in the strip when it is cropped (`photoFocus`). */
+const FOCUS = { top: 'object-top', center: 'object-center', bottom: 'object-bottom' }
+
 const iconName = (item, fallback) =>
   item.icons?.[0] ? `${item.icons[0].library}-${item.icons[0].name}` : fallback
 
@@ -33,7 +36,8 @@ function Detail({ label, children }) {
  */
 export default function Visit({ content, params, block }) {
   const { website } = useWebsite()
-  const { pretitle, title, paragraphs, items } = content
+  const { pretitle, title, paragraphs, items, images } = content
+  const photos = images.slice(0, 3)
   const links = buttonLinks(content)
   const hours = entries(content.data?.hours)
   const {
@@ -56,6 +60,9 @@ export default function Visit({ content, params, block }) {
     contactLabel = 'Reach us',
     directionsLabel = 'Get directions',
     todayLabel = 'Today',
+    photoFocus = 'center',
+    photoHeight = 'short',
+    photoCaptions = true,
     tone = '',
   } = params
 
@@ -75,6 +82,26 @@ export default function Visit({ content, params, block }) {
                 <P key={i} text={p} className={cn('max-w-xl text-lg leading-relaxed text-body', i === 0 ? 'mt-8' : 'mt-4')} />
               ))}
             </Shout>
+
+            {/* Photos of the place, storefront first, as a low strip so the
+                map stays in view. Each one's alt text is its caption. */}
+            {photos.length > 0 && (
+              <ul className={cn('mt-10 grid gap-3', photos.length === 1 ? 'grid-cols-1' : photos.length === 2 ? 'grid-cols-2' : 'grid-cols-3')}>
+                {photos.map((photo, i) => (
+                  <li key={i}>
+                    <figure>
+                      <img
+                        src={photo.url || photo.src}
+                        alt={photo.alt || ''}
+                        loading="lazy"
+                        className={cn('w-full object-cover', photoHeight === 'medium' ? 'h-56 sm:h-64' : 'h-32 sm:h-40', FOCUS[photoFocus] || FOCUS.center)}
+                      />
+                      {photoCaptions && photo.alt && <figcaption className="figcap mt-3">{photo.alt}</figcaption>}
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            )}
 
             <div className="mt-12 border-b border-heading/25">
               <Detail label={whereLabel}>

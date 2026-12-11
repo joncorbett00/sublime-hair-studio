@@ -10,6 +10,7 @@ export default {
     paragraphs: 'Intro copy [0-2]',
     links: 'Buttons in the contact card [0-2]',
     items: 'Practical notes — `###` heading, an icon, and a line of copy',
+    images: 'Photos of the place — the storefront first, then inside — set as a low strip under the heading; each one’s alt text is its caption [0-3]',
   },
 
   // Data blocks reach the component only when declared.
@@ -18,6 +19,16 @@ export default {
   },
 
   params: {
+    photoFocus: {
+      type: 'select', label: 'Crop the photos towards', default: 'center',
+      options: [{ value: 'top', label: 'The top' }, { value: 'center', label: 'The middle' }, { value: 'bottom', label: 'The bottom' }],
+      description: 'Which part of each photo stays in the strip when it is cropped to fit.',
+    },
+    photoHeight: {
+      type: 'select', label: 'Photo strip height', default: 'short',
+      options: [{ value: 'short', label: 'Short — the map stays in view' }, { value: 'medium', label: 'Medium' }],
+    },
+    photoCaptions: { type: 'boolean', label: 'Captions under the photos', default: true },
     address: { type: 'string', label: 'Postal address', default: '' },
     phone: { type: 'string', label: 'Phone (displayed)', default: '' },
     phoneHref: { type: 'string', label: 'Phone link', default: '' },

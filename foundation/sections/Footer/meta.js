@@ -8,6 +8,7 @@ export default {
   content: {
     title: 'Business name for the copyright line [0-1]',
     paragraphs: 'Short blurb [0-2]',
+    images: 'Logo, shown in place of the blurb — replace or remove it to bring the blurb back [0-1]',
     links: 'Social profiles plus legal links — socials are detected by URL',
     lists: 'Link columns, when there is no "Link columns" block: one markdown list, each top-level item the column heading with the links as a nested list beneath it. Add `{reload}` after a link to another site on the same domain.',
   },

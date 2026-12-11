@@ -24,7 +24,9 @@ const CREDIT_HREF = 'https://uniweb.studio'
  */
 function Footer({ content, params }) {
   const { website } = useWebsite()
-  const { title, paragraphs, links, lists, data } = content
+  const { title, paragraphs, links, lists, data, images } = content
+  /* A logo the author placed takes the blurb's place; remove it and the blurb comes back. */
+  const blurbLogo = images[0]
   const social = filterSocialLinks(links)
   const plain = links.filter((l) => !social.includes(l))
   const hours = entries(data?.hours)
@@ -50,9 +52,13 @@ function Footer({ content, params }) {
         <BusinessSchema />
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_0.8fr] lg:gap-16">
           <div>
-            {paragraphs.map((p, i) => (
-              <P key={i} text={p} className="font-display max-w-sm text-2xl leading-snug text-heading [&:not(:first-child)]:mt-4" />
-            ))}
+            {blurbLogo ? (
+              <img src={blurbLogo.url || blurbLogo.src} alt={blurbLogo.alt || title || ''} loading="lazy" className="h-auto w-full max-w-[14rem]" />
+            ) : (
+              paragraphs.map((p, i) => (
+                <P key={i} text={p} className="font-display max-w-sm text-2xl leading-snug text-heading [&:not(:first-child)]:mt-4" />
+              ))
+            )}
             {social.length > 0 && (
               <div className="mt-8 flex gap-3">
                 {social.map((l, i) => (

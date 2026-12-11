@@ -32,6 +32,8 @@ export default function Hero({ content, params, block }) {
     seal = 'ring',
     sealSize = 'medium',
     sealLetter = '',
+    wideTitle = false,
+    wideFacts = false,
   } = params
   const shape = frameClass(frame)
   const letter = sealLetter || initialOf(wordmarkParts(website.name).name)
@@ -39,16 +41,35 @@ export default function Hero({ content, params, block }) {
   const [main, inset] = images
   const split = layout !== 'stacked' && main
 
+  const headline = (
+    <>
+      {pretitle && <Eyebrow block={block} className="mb-8">{pretitle}</Eyebrow>}
+      <H1
+        text={oneLine(title)}
+        className="font-display text-heading text-balance text-[clamp(3.25rem,6.4vw,6.25rem)]/[0.92] font-medium tracking-[-0.035em]"
+      />
+    </>
+  )
+
+  const factList = (width) => facts.length > 0 && (
+    <dl className={cn('mt-14 grid grid-cols-3 border-t border-heading', width)}>
+      {facts.map((f, i) => (
+        <div key={i} className={cn('pr-3 pt-5', i > 0 && 'border-l border-heading/20 pl-4 sm:pl-6')}>
+          <Text as="dt" text={f.title} className="font-display whitespace-nowrap text-[1.625rem] font-medium italic leading-none text-heading sm:text-4xl" />
+          <Text as="dd" text={f.text} className="caps mt-3 text-[0.5625rem] leading-snug text-subtle sm:text-[0.625rem]" />
+        </div>
+      ))}
+    </dl>
+  )
+
   return (
     <div className="relative mx-auto max-w-[var(--max-content-width)] px-6 pb-20 pt-10 lg:pb-28 lg:pt-14">
+      {/* `wideTitle`: the headline runs across the whole hero, above the text
+          and photos, instead of in the text column. */}
+      {wideTitle && <div className="rise mb-14">{headline}</div>}
       <div className={cn('grid grid-cols-[minmax(0,1fr)] items-center gap-16 lg:gap-12', split && (flipped ? 'lg:grid-cols-[1fr_1.25fr] lg:[&>*:first-child]:order-2' : 'lg:grid-cols-[1.25fr_1fr]'))}>
         <div className="rise">
-          {pretitle && <Eyebrow block={block} className="mb-8">{pretitle}</Eyebrow>}
-
-          <H1
-            text={oneLine(title)}
-            className="font-display text-heading text-balance text-[clamp(3.25rem,6.4vw,6.25rem)]/[0.92] font-medium tracking-[-0.035em]"
-          />
+          {!wideTitle && headline}
 
           {paragraphs.map((p, i) => (
             <P
@@ -69,16 +90,7 @@ export default function Hero({ content, params, block }) {
             </div>
           )}
 
-          {facts.length > 0 && (
-            <dl className={cn('mt-14 grid grid-cols-3 border-t border-heading', split ? 'max-w-xl' : 'max-w-3xl')}>
-              {facts.map((f, i) => (
-                <div key={i} className={cn('pr-3 pt-5', i > 0 && 'border-l border-heading/20 pl-4 sm:pl-6')}>
-                  <Text as="dt" text={f.title} className="font-display whitespace-nowrap text-[1.625rem] font-medium italic leading-none text-heading sm:text-4xl" />
-                  <Text as="dd" text={f.text} className="caps mt-3 text-[0.5625rem] leading-snug text-subtle sm:text-[0.625rem]" />
-                </div>
-              ))}
-            </dl>
-          )}
+          {!wideFacts && factList(split ? 'max-w-xl' : 'max-w-3xl')}
         </div>
 
         {split && (
@@ -123,6 +135,10 @@ export default function Hero({ content, params, block }) {
           </div>
         )}
       </div>
+
+      {/* `wideFacts`: the headline numbers in one row across the whole hero,
+          below the text and photos. */}
+      {wideFacts && factList('max-w-none')}
     </div>
   )
 }

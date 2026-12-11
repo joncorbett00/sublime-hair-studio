@@ -18,6 +18,14 @@ export default {
   },
 
   params: {
+    wideTitle: {
+      type: 'boolean', label: 'Headline across the full width', default: false,
+      description: 'Runs the headline across the whole hero, above the text and photos, instead of in the text column.',
+    },
+    wideFacts: {
+      type: 'boolean', label: 'Headline numbers across the full width', default: false,
+      description: 'Sets the headline numbers in one row across the whole hero, below the text and photos, instead of under the text.',
+    },
     layout: {
       type: 'select',
       label: 'Layout',
