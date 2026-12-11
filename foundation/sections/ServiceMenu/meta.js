@@ -2,7 +2,7 @@ import { toneParam } from '#components/tone.js'
 
 export default {
   title: 'Service Menu',
-  description: 'Services from the `services` collection. As a list: the full, numbered price menu with a category filter and each service’s photos (from `gallery`, matched on `service:`) in a lightbox. As cards: offering cards, one optionally set in the brand colour.',
+  description: 'Services from the `services` collection, with an optional feature photo. As a list: the full, numbered price menu with a category filter and each service’s photos (from `gallery`, matched on `service:`) in a lightbox. As cards: offering cards, one optionally set in the brand colour.',
 
   // Data blocks and queries reach the component only when declared.
   data: {
@@ -26,6 +26,7 @@ export default {
     pretitle: 'Eyebrow label [0-1]',
     title: 'Section heading [0-1]',
     paragraphs: 'Intro copy [0-3]',
+    images: 'Feature photo, beside the heading (list) or under the intro (cards); its alt text is the caption [0-1]',
   },
 
   params: {

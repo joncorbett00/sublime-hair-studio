@@ -28,6 +28,17 @@ const splitNote = (note = '') => {
   return lead ? [lead[1], note.slice(lead[0].length)] : ['', note]
 }
 
+/**
+ * A record's text fields as strings. The app stores a translatable field left
+ * empty as `{}`, which React cannot render and which reads as truthy.
+ */
+const TEXT = ['title', 'category', 'tagline', 'description', 'priceNote', 'icon', 'square']
+const textFields = (s) => {
+  const out = { ...s }
+  for (const k of TEXT) if (typeof out[k] !== 'string') out[k] = ''
+  return out
+}
+
 /** The price as the menu shows it. A service priced 0 is quoted, not free. */
 function Price({ service, className }) {
   const { website } = useWebsite()
@@ -58,6 +69,22 @@ function Price({ service, className }) {
       </span>
       {rest && <span className="caps mt-2 block text-[0.5625rem] text-subtle">{rest}</span>}
     </p>
+  )
+}
+
+/**
+ * The section's own photo (the author's `images`), set in a paper mat with its
+ * alt text as the caption. Optional: a menu without one reads as before.
+ */
+function FeaturePhoto({ photo, className }) {
+  return (
+    <figure className={className}>
+      <div className="mat">
+        <span aria-hidden="true" className="halo" />
+        <img src={photo.url || photo.src} alt={photo.alt || ''} loading="lazy" className="aspect-[3/2] w-full object-cover" />
+      </div>
+      {photo.alt && <figcaption className="figcap mt-6">{photo.alt}</figcaption>}
+    </figure>
   )
 }
 
@@ -129,12 +156,13 @@ function Cards({ services, highlight, highlightLabel, numbered, links, words }) 
  * bound and the gallery is fetched by path, through the kit's `useFetched`.
  */
 export default function ServiceMenu({ content, params, block }) {
-  const services = content.data?.services || []
+  const services = useMemo(() => (content.data?.services || []).map(textFields), [content.data?.services])
   /* Optional ```md:categories block: a `#` category name, then its note. The
      note prints under that category's heading ("materials extra", "add on to
      your haircut"). */
   const notes = new Map(entries(content.data?.categories).map((c) => [c.title, c.text]))
-  const { pretitle, title, paragraphs } = content
+  const { pretitle, title, paragraphs, images } = content
+  const photo = images[0]
   const {
     layout = 'list',
     bookHref = '/book',
@@ -197,14 +225,17 @@ export default function ServiceMenu({ content, params, block }) {
               <P key={i} text={p} className={cn('mx-auto max-w-xl text-lg leading-relaxed text-body', i === 0 ? 'mt-8' : 'mt-4')} />
             ))}
           </Shout>
-          {!cards && paragraphs.length > 0 && (
+          {!cards && (photo || paragraphs.length > 0) && (
             <div>
+              {photo && <FeaturePhoto photo={photo} className={cn(paragraphs.length > 0 && 'mb-8')} />}
               {paragraphs.map((p, i) => (
                 <P key={i} text={p} className={cn('leading-relaxed text-body', i > 0 && 'mt-4')} />
               ))}
             </div>
           )}
         </div>
+
+        {cards && photo && <FeaturePhoto photo={photo} className="mx-auto mt-12 max-w-3xl" />}
 
         {cards ? (
           <Cards services={services} highlight={highlight} highlightLabel={highlightLabel} numbered={numbered} links={links} words={words} />

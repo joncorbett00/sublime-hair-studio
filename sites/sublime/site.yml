@@ -20,7 +20,6 @@ seo:
     lunch-hour cuts for downtown professionals.
   # Absolute, and a PNG: Facebook, iMessage and Slack will not show an SVG card.
   image: https://assets.uniweb.pro/assets/51cf49fffe87c17565f67043b03d8c24c7f883c8c89f592bc32921208b608cd2/base.png
-  origin: https://sublimehair.ca
 
 # The business as Google should see it. The footer turns this into HairSalon
 # structured data on every page, so it must match the Google Business Profile
