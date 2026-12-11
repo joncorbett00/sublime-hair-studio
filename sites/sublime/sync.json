@@ -52,7 +52,8 @@
         },
         "/assets/63bb9ab1848215cd6b8137116069bfe2c6d5b2ddc75003f4ab02b43efb0e08d4.webp": {
           "id": "63bb9ab1848215cd6b8137116069bfe2c6d5b2ddc75003f4ab02b43efb0e08d4",
-          "ext": "webp"
+          "ext": "webp",
+          "served": "sha256:a29144749abaf416"
         },
         "/assets/63dfb83ba5bbeff9a029b720c4560eb2d16c397bb7c59bade7ecb115decf9ae2.webp": {
           "id": "63dfb83ba5bbeff9a029b720c4560eb2d16c397bb7c59bade7ecb115decf9ae2",
@@ -106,7 +107,8 @@
         },
         "/assets/f54b643d29453b7a58735484bf0a2164af3528ebb9435bbbe37429dc60d51158.webp": {
           "id": "f54b643d29453b7a58735484bf0a2164af3528ebb9435bbbe37429dc60d51158",
-          "ext": "webp"
+          "ext": "webp",
+          "served": "sha256:dc8f4a3fe84862ed"
         },
         "/downloads/sublime-service-menu.pdf": {
           "id": "32b6f11e15bb93a1f4ff0f43c42810e123423f80ad289968e0a1f393731ccb67",
