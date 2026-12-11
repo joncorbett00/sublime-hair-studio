@@ -1,10 +1,11 @@
 $uuid: 01a1598b-520e-7020-a7b8-fe88565c694d
-square: 642XGBFXLVGFUZNUBYGOHZ3Y
 title: Blowout
 category: Styling
-tagline: Wash, dry, and an hour of feeling expensive.
 price: 55
 priceNote: from
-order: 20
+tagline: Wash, dry, and an hour of feeling expensive.
 icon: lu:wind
+featured: true
 bookable: true
+square: 642XGBFXLVGFUZNUBYGOHZ3Y
+order: 20

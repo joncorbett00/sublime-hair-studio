@@ -28,7 +28,7 @@ badgeCloseLabel: Hide
 
 # Sublime Hair Studio
 
-190 MacLaren Street, second floor. Just off Elgin in Ottawa's Golden Triangle. Beautiful hair in a private studio upstairs.
+![](/assets/f54b643d29453b7a58735484bf0a2164af3528ebb9435bbbe37429dc60d51158.webp "image.png"){width=1000 height=1000}
 
 [Facebook](https://www.facebook.com/ottawasublimehair/) [Instagram](https://www.instagram.com/sublimehairstudio__/)
 
@@ -39,7 +39,7 @@ Closed
 
 # Tuesday
 
-12–6
+By appointment
 
 # Wednesday
 
@@ -47,15 +47,15 @@ Closed
 
 # Thursday
 
-10–7
+10–6
 
 # Friday
 
-10–7
+10-6
 
 # Saturday
 
-9–4
+9–3
 
 # Sunday
 
@@ -68,13 +68,12 @@ Closed
 - [Services & prices](/services)
 - [Colour](/colour)
 - [The crew](/crew)
-- [Book an appointment](/book)
+- [Book an appointment](/visit)
 - [Visit us](/visit)
 
 # Shop
 
-- [Bijou Boutique](/shop/){reload}
-- [Latest finds](/shop/finds){reload}
+- [Bijou Boutique](https://bijouboutique.ca){reload target=_self}
 - [Retail lines](/#section-products)
 ```
 

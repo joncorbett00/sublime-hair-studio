@@ -1,10 +1,10 @@
 $uuid: 01a1598b-520f-73a3-8084-74728a9d156f
-square: 2TG63YUUJLTDWLFNIIA4U2DZ
 title: 1-Hour Colour Correction
 category: Colour
-tagline: Box dye. Bad Tuesday. We have seen worse.
 price: 135
 priceNote: from
-order: 59
+tagline: {}
 icon: lu:life-buoy
 bookable: true
+square: 2TG63YUUJLTDWLFNIIA4U2DZ
+order: 59

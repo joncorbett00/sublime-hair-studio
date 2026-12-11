@@ -42,7 +42,7 @@ contexts:
 # One look, chosen on purpose.
 appearance:
   default: light
-  allowToggle: false
+  allowToggle: ''
   respectSystemPreference: false
 
 # Archivo throughout: text and capital-letter labels at its normal width,
@@ -63,7 +63,9 @@ fonts:
   import:
     - url: "https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap"
   faces:
-    - { family: "Black Mango", src: /fonts/BlackMango-Regular.woff2, weight: "400" }
+    - src: https://assets.uniweb.pro/assets/cf1116ad8cb92d303b8d87992566b2c4538dd54c1d22152b24d6860d187e0310/base.woff2
+      family: Black Mango
+      weight: '400'
 
 # `[words]{accent}` in a heading: italic in vermilion with a squiggle
 # under it (styles.css). Brighter red on ink, and ink on vermilion sections.

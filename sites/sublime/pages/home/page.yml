@@ -2,9 +2,7 @@
 # ("… | Sublime Hair Studio"), so leave it out here. `label` is the nav link.
 title: "Hair Salon in Centretown, Ottawa"
 label: Home
-description: >-
-  Sublime Hair Studio — runway-trained cuts, colour and styling one flight up, just off
-  Elgin Street in Ottawa's Golden Triangle. Lunch-hour cuts for downtown professionals.
+description: Runway-trained cuts, colour and styling one flight up, just off Elgin Street in Ottawa's Golden Triangle — plus lunch-hour cuts for downtown professionals.
 
 # No `seo.canonical`: it is one fixed URL, so on this bilingual site the French
 # page would name the English one as its canonical and drop out of search.
